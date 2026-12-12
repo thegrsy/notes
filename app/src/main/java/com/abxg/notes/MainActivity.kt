@@ -4,21 +4,32 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.abxg.notes.ui.theme.NotesTheme
 import com.abxg.notes.ui.theme.geistFamily
+import com.abxg.notes.ui.theme.geistMonoFamily
 
 class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,23 +45,68 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HomePage(modifier: Modifier = Modifier) {
+  var noteText by remember { mutableStateOf("") }
+  var isTextFieldFocused by remember { mutableStateOf(false) }
+
   Scaffold (
     modifier = modifier.fillMaxSize(),
     containerColor = Color.Black
   ) {
     innerPadding ->
-      Box(
+      Column(
         modifier = Modifier
           .fillMaxWidth()
           .padding(innerPadding)
           .padding(12.dp),
-        contentAlignment = Alignment.TopCenter
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
       ) {
         Text(
-          fontFamily = geistFamily,
           fontSize = 24.sp,
+          fontFamily = geistFamily,
           color = Color.White,
           text = "Notes",
+        )
+
+        TextField(
+          modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f)
+            .onFocusChanged {
+              focusState ->
+                isTextFieldFocused = focusState.isFocused
+            },
+          shape = RoundedCornerShape(16.dp),
+          textStyle = TextStyle(
+            fontSize = 16.sp,
+            fontFamily = geistMonoFamily
+          ),
+          colors = TextFieldDefaults.colors(
+            unfocusedContainerColor = Color(0xFF151515),
+            focusedContainerColor = Color(0xFF151515),
+
+            unfocusedTextColor = Color.White,
+            focusedTextColor = Color.White,
+
+            cursorColor = Color(0xFFD71920),
+
+            unfocusedPlaceholderColor = Color(0xFF909090),
+            focusedPlaceholderColor = Color(0xFF909090),
+
+            unfocusedIndicatorColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent
+          ),
+          placeholder = {
+            if (!isTextFieldFocused) {
+              Text(
+                fontSize = 16.sp,
+                fontFamily = geistMonoFamily,
+                text = "Давайте что-нибудь запишем..."
+              )
+            }
+          },
+          value = noteText,
+          onValueChange = { noteText = it }
         )
       }
   }

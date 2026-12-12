@@ -17,11 +17,18 @@ val fontProvider = GoogleFont.Provider(
 )
 
 val geistFont = GoogleFont("Geist")
+val geistMonoFont = GoogleFont("Geist Mono")
 
 val geistFamily = FontFamily(
   Font(googleFont = geistFont, fontProvider = fontProvider, weight = FontWeight.Normal),
   Font(googleFont = geistFont, fontProvider = fontProvider, weight = FontWeight.Normal),
   Font(googleFont = geistFont, fontProvider = fontProvider, weight = FontWeight.Normal),
+)
+
+val geistMonoFamily = FontFamily(
+  Font(googleFont = geistMonoFont, fontProvider = fontProvider, weight = FontWeight.Normal),
+  Font(googleFont = geistMonoFont, fontProvider = fontProvider, weight = FontWeight.Normal),
+  Font(googleFont = geistMonoFont, fontProvider = fontProvider, weight = FontWeight.Normal),
 )
 
 val Typography = Typography(
