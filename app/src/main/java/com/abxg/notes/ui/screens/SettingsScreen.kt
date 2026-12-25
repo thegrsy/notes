@@ -2,25 +2,18 @@ package com.abxg.notes.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.abxg.notes.ui.components.SettingsRow
+import com.abxg.notes.ui.components.ScreenTopBar
 import com.abxg.notes.ui.components.SettingsSection
 
 @Composable
@@ -42,97 +35,45 @@ fun SettingsScreen(
     modifier = Modifier
       .fillMaxSize()
       .padding(innerPadding)
-      .padding(12.dp),
+      .padding(12.dp)
+      .verticalScroll(rememberScrollState()),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(12.dp)
   ) {
-    Box(
-      modifier = Modifier.fillMaxWidth()
-    ) {
-      IconButton(
-        onClick = onBackClick,
-        modifier = Modifier.align(Alignment.CenterStart)
-      ) {
-        Icon(
-          painter = painterResource(id = backIconResId),
-          contentDescription = "Назад",
-          tint = Color.White,
-          modifier = Modifier.size(24.dp)
-        )
-      }
-
-      Text(
-        fontSize = 24.sp,
-        fontFamily = fontFamily,
-        color = Color.White,
-        text = "Settings",
-        modifier = Modifier.align(Alignment.Center)
-      )
-    }
+    ScreenTopBar(
+      title = "Settings",
+      backIconResId = backIconResId,
+      fontFamily = fontFamily,
+      onBackClick = onBackClick
+    )
 
     SettingsSection(
       title = "Common",
+      topText = "Language",
+      bottomText = "Theme",
+      topIconResId = languageIconResId,
+      bottomIconResId = themeIconResId,
       fontFamily = fontFamily,
-      topRow = {
-        SettingsRow(
-          "Language",
-          it,
-          languageIconResId,
-          fontFamily,
-          onLanguageClick
-        )
-      },
-      bottomRow = {
-        SettingsRow(
-          "Theme",
-          it,
-          themeIconResId,
-          fontFamily,
-          onThemeClick
-        )
-      }
+      onTopClick = onLanguageClick,
+      onBottomClick = onThemeClick
     )
 
     SettingsSection(
       title = "Contacts",
+      topText = "Telegram",
+      bottomText = "GitHub",
+      topIconResId = telegramIconResId,
+      bottomIconResId = githubIconResId,
       fontFamily = fontFamily,
-      topRow = {
-        SettingsRow(
-          "Telegram",
-          it,
-          telegramIconResId,
-          fontFamily,
-          onTelegramClick
-        )
-      },
-      bottomRow = {
-        SettingsRow(
-          "GitHub",
-          it,
-          githubIconResId,
-          fontFamily,
-          onGithubClick
-        )
-      }
+      onTopClick = onTelegramClick,
+      onBottomClick = onGithubClick
     )
 
     SettingsSection(
       title = "About",
-      fontFamily = fontFamily,
-      topRow = {
-        SettingsRow(
-          "Version 1.0",
-          it,
-          fontFamily = fontFamily,
-        )
-      },
-      bottomRow = {
-        SettingsRow(
-          "©abxg",
-          it,
-          fontFamily = fontFamily,
-        )
-      }
+      topText = "Version 1.0",
+      bottomText = "©abxg",
+      fontFamily = fontFamily
     )
   }
 }

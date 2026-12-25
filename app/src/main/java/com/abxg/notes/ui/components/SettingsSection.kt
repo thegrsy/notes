@@ -1,10 +1,10 @@
 package com.abxg.notes.ui.components
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,9 +26,13 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun SettingsSection(
   title: String,
+  topText: String,
+  bottomText: String,
+  @DrawableRes topIconResId: Int? = null,
+  @DrawableRes bottomIconResId: Int? = null,
   fontFamily: FontFamily = FontFamily.Default,
-  topRow: @Composable (Shape) -> Unit,
-  bottomRow: @Composable (Shape) -> Unit
+  onTopClick: () -> Unit = {},
+  onBottomClick: () -> Unit = {}
 ) {
   val topShape = RoundedCornerShape(
     topStart = 16.dp,
@@ -36,7 +40,6 @@ fun SettingsSection(
     bottomStart = 4.dp,
     bottomEnd = 4.dp
   )
-
   val bottomShape = RoundedCornerShape(
     topStart = 4.dp,
     topEnd = 4.dp,
@@ -58,16 +61,28 @@ fun SettingsSection(
 
     Column(
       modifier = Modifier.fillMaxWidth(),
-      verticalArrangement = Arrangement.spacedBy(2.dp),
+      verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-      topRow(topShape)
-      bottomRow(bottomShape)
+      SettingsRow(
+        text = topText,
+        shape = topShape,
+        iconResId = topIconResId,
+        fontFamily = fontFamily,
+        onClick = onTopClick
+      )
+      SettingsRow(
+        text = bottomText,
+        shape = bottomShape,
+        iconResId = bottomIconResId,
+        fontFamily = fontFamily,
+        onClick = onBottomClick
+      )
     }
   }
 }
 
 @Composable
-fun SettingsRow(
+private fun SettingsRow(
   text: String,
   shape: Shape,
   @DrawableRes iconResId: Int? = null,
