@@ -46,6 +46,7 @@ dependencies {
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.compose.ui.text.google.fonts)
+  implementation(libs.espresso.core)
 
   testImplementation(libs.junit)
 
