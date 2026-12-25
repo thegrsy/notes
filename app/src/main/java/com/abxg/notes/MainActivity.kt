@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.abxg.notes.ui.components.NotesDropdownMenu
 import com.abxg.notes.ui.components.NoteTextField
 import com.abxg.notes.ui.components.ToolBar
 import com.abxg.notes.ui.theme.NotesTheme
@@ -56,12 +58,26 @@ fun HomePage(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
       ) {
-        Text(
-          fontSize = 24.sp,
-          fontFamily = geistFamily,
-          color = Color.White,
-          text = "Notes",
-        )
+        Box(
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          Text(
+            fontSize = 24.sp,
+            fontFamily = geistFamily,
+            color = Color.White,
+            text = "Notes",
+            modifier = Modifier.align(Alignment.Center)
+          )
+
+          NotesDropdownMenu(
+            menuIconResId = R.drawable.ic_menu,
+            clearIconResId = R.drawable.ic_clear,
+            settingsIconResId = R.drawable.ic_settings,
+            qrIconResId = R.drawable.ic_qr_code,
+            fontFamily = geistFamily,
+            modifier = Modifier.align(Alignment.CenterEnd)
+          )
+        }
 
         NoteTextField(
           value = text,

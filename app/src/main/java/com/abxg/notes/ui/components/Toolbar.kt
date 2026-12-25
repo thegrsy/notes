@@ -109,11 +109,5 @@ fun ToolBar(
       contentDescription = "Вернуть",
       onClick = onRedoClick
     )
-
-    ToolbarIconButton(
-      iconRes = R.drawable.ic_clear,
-      contentDescription = "Стереть",
-      onClick = onClearClick
-    )
   }
 }
