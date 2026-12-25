@@ -126,7 +126,7 @@ private fun NotesMenuItem(
       painter = painterResource(id = iconResId),
       contentDescription = null,
       tint = Color.White,
-      modifier = Modifier.size(20.dp)
+      modifier = Modifier.size(24.dp)
     )
 
     Text(

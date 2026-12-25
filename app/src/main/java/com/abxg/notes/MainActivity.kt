@@ -65,6 +65,10 @@ fun HomePage(modifier: Modifier = Modifier) {
       AppScreen.Settings -> {
         SettingsScreen(
           backIconResId = R.drawable.ic_back,
+          languageIconResId = R.drawable.ic_language,
+          themeIconResId = R.drawable.ic_theme,
+          telegramIconResId = R.drawable.ic_telegram,
+          githubIconResId = R.drawable.ic_github,
           fontFamily = geistFamily,
           innerPadding = innerPadding,
           onBackClick = { currentScreen = AppScreen.Notes }

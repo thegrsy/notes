@@ -20,13 +20,23 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.abxg.notes.ui.components.SettingsRow
+import com.abxg.notes.ui.components.SettingsSection
 
 @Composable
 fun SettingsScreen(
   @DrawableRes backIconResId: Int,
+  @DrawableRes languageIconResId: Int,
+  @DrawableRes themeIconResId: Int,
+  @DrawableRes telegramIconResId: Int,
+  @DrawableRes githubIconResId: Int,
   fontFamily: FontFamily = FontFamily.Default,
   innerPadding: PaddingValues = PaddingValues(0.dp),
-  onBackClick: () -> Unit = {}
+  onBackClick: () -> Unit = {},
+  onLanguageClick: () -> Unit = {},
+  onThemeClick: () -> Unit = {},
+  onTelegramClick: () -> Unit = {},
+  onGithubClick: () -> Unit = {}
 ) {
   Column(
     modifier = Modifier
@@ -59,5 +69,70 @@ fun SettingsScreen(
         modifier = Modifier.align(Alignment.Center)
       )
     }
+
+    SettingsSection(
+      title = "Common",
+      fontFamily = fontFamily,
+      topRow = {
+        SettingsRow(
+          "Language",
+          it,
+          languageIconResId,
+          fontFamily,
+          onLanguageClick
+        )
+      },
+      bottomRow = {
+        SettingsRow(
+          "Theme",
+          it,
+          themeIconResId,
+          fontFamily,
+          onThemeClick
+        )
+      }
+    )
+
+    SettingsSection(
+      title = "Contacts",
+      fontFamily = fontFamily,
+      topRow = {
+        SettingsRow(
+          "Telegram",
+          it,
+          telegramIconResId,
+          fontFamily,
+          onTelegramClick
+        )
+      },
+      bottomRow = {
+        SettingsRow(
+          "GitHub",
+          it,
+          githubIconResId,
+          fontFamily,
+          onGithubClick
+        )
+      }
+    )
+
+    SettingsSection(
+      title = "About",
+      fontFamily = fontFamily,
+      topRow = {
+        SettingsRow(
+          "Version 1.0",
+          it,
+          fontFamily = fontFamily,
+        )
+      },
+      bottomRow = {
+        SettingsRow(
+          "©abxg",
+          it,
+          fontFamily = fontFamily,
+        )
+      }
+    )
   }
 }
